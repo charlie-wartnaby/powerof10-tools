@@ -145,6 +145,7 @@ known_events = [
                 ('5MW',        True,        2,        True,     'R',                        []     ),
                 ('10000W',     True,        2,        True,     'T',                        []     ),
                 ('10KW',       True,        2,        True,     'R',                        []     ),
+                ('60HW40',     True,        1,        True,     'T',                        ['W V40', 'W V45']     ), # Indoors
                 ('70HU13W',    True,        1,        True,     'T',                        ['W U13']     ),
                 ('75HU13M',    True,        1,        True,     'T',                        ['M U13']     ),
                 ('75HU15W',    True,        1,        True,     'T',                        ['W U15']     ),
@@ -156,6 +157,7 @@ known_events = [
                 ('80HW70',     True,        1,        True,     'T',                        ['W V70', 'W V75']     ),
                 ('100HW',      True,        1,        True,     'T',                        ['W ALL']     ), # Hurdles not shown on runbritain but do work
                 ('100HM50',    True,        1,        True,     'T',                        ['M V50', 'M V55']     ),
+                ('100HU16M',   True,        1,        True,     'T',                        ['M U16']     ),
                 ('100HU17M',   True,        1,        True,     'T',                        ['M U17']     ),
                 ('110HU20M',   True,        1,        True,     'T',                        ['M U20']     ),
                 ('110H',       True,        1,        True,     'T',                        ['M ALL']     ),
@@ -1481,7 +1483,7 @@ def process_one_club_record_excel_worksheet(input_file, worksheet, types):
         if gender not in ['M', 'W', 'X']:
             print(f'WARNING: gender not W, M or X at row {excel_row_number}')
             continue
-        source = 'Historical worksheet: ' + input_file + ':' + worksheet.title
+        source = 'File: ' + input_file + ':' + worksheet.title
         perf = construct_performance(event, gender, category, perf_str, name, name_url,
                             date, fixture, fixture_url, source)
         process_performance_cat_and_all(perf, types, 'record', 'ALL', do_agm)
