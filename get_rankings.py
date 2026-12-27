@@ -1338,13 +1338,12 @@ def output_record_table(bulk_part, record_list, type):
             if show_event_col:
                 bulk_part.append(f'  <td><center>{perf.event}</td>\n')
             bulk_part.append(f'  <td><center>{score_str}</td>\n')
-            if False: # Until we have new powerof10 links... 
-                athlete_url = make_athlete_url_po10(perf.athlete_url)
-                bulk_part.append(f'  <td><a href="{athlete_url}" target=”_blank”>{perf.athlete_name}</a></td>\n')
+            if is_usable_url(perf.athlete_url):
+                bulk_part.append(f'  <td><a href="{perf.athlete_url}" target=”_blank”>{perf.athlete_name}</a></td>\n')
             else:
                 bulk_part.append(f'  <td>{perf.athlete_name}</td>\n')
             bulk_part.append(f'  <td>{perf.date}</td>\n')
-            if False: # Until we have new powerof10 links... 
+            if is_usable_url(perf.fixture_url):
                 bulk_part.append(f'  <td><a href="{perf.fixture_url}" target=”_blank”>{perf.fixture_name}</a></td>\n')
             else:
                 bulk_part.append(f'  <td>{perf.fixture_name}</td>\n')
@@ -1353,14 +1352,20 @@ def output_record_table(bulk_part, record_list, type):
     bulk_part.append('</table>\n\n')
 
 
-def make_athlete_url_po10(original_url):
-    """Get athlete URLs in preferred form; done at output stage as old ones cached"""
+def is_usable_url(original_url):
+    """Check if URL is a now obsolete powerof10/runbritain one or not"""
 
-    # Prefer Po10 profile URLs:
-    #   https://thepowerof10.info/athletes/profile.aspx?athleteid=204954
-    # to runbritain ones:
-    #   https://www.runbritainrankings.com/runners/profile.aspx?athleteid=204954
-    return original_url.replace('www.runbritainrankings.com/runners', 'thepowerof10.info/athletes')
+    if original_url.strip() == "":
+        # Older historical worksheets have no URLs
+        return False
+    if "runbritain" in original_url:
+        return False
+    if "powerof10.info" in original_url:
+        # Post-2026 it's www.powerof10.uk
+        return False
+    
+    # No apparent reason not to use this URL:
+    return True
 
 
 def add_best_record_if_new_this_year(new_records_last_year, record_list, interest_year, reason):
