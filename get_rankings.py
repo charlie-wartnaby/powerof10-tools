@@ -116,6 +116,7 @@ known_events = [
                 ('50K',        True,        3,        True,     'R',                        []     ),
                 ('100K',       True,        3,        True,     'R',                        []     ),
                 ('60' ,        True,        1,        True,     'T',                        []     ),
+                ('75' ,        True,        1,        True,     'T',                        []     ), # Now exists as junior event
                 ('80' ,        True,        1,        True,     'T',                        []     ),
                 ('100',        True,        1,        True,     'T',                        []     ),
                 ('150',        True,        1,        True,     'T',                        []     ),
@@ -148,6 +149,8 @@ known_events = [
                 ('60HW40',     True,        1,        True,     'T',                        ['W V40', 'W V45']     ), # Indoors
                 ('70HU13W',    True,        1,        True,     'T',                        ['W U13']     ),
                 ('75HU13M',    True,        1,        True,     'T',                        ['M U13']     ),
+                ('70HU14W',    True,        1,        True,     'T',                        ['W U14']     ),
+                ('75HU14M',    True,        1,        True,     'T',                        ['M U14']     ),
                 ('75HU15W',    True,        1,        True,     'T',                        ['W U15']     ),
                 ('80HU15M',    True,        1,        True,     'T',                        ['M U15']     ),
                 ('80HU17W',    True,        1,        True,     'T',                        ['W U17']     ),
